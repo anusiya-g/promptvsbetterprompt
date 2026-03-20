@@ -795,19 +795,20 @@ The analysis of the code path indicates that the reported Denial Of Service is a
 2. ValidationUtil.getLimit(limit) enforces:return limit &lt;= 0 || limit &gt;= 50 ? 50 : limit
 Confirmed — limit capped between 1 and 50.
 
-3.<span class="ex-hl-r" style="cursor:default;pointer-events:none;">While we don't see the exact implementation of `ValidationUtils.getFrom(from)`, it follows the same validation pattern.
-Given the consistent defensive coding approach and the fact that `from` is validated through a dedicated utility method, it is reasonable to assume it is similarly bounded.</span>
+3.<span class="ex-hl-r" style="cursor:default;pointer-events:none;">While we don't see the exact implementation of `ValidationUtils.getFrom(from)`,
+it follows the same validation pattern.Given the consistent defensive coding approach and the fact that `from` is validated through a dedicated utility method, it is reasonable to assume it is similarly bounded.</span>
 
 
 
 4. Sink — QueryManager.java, line 34:
-<span class="ex-hl-r" style="cursor:default;pointer-events:none;">ValidationUtil.getFrom(int) (though not shown) is strongly implied by naming and usage to
-enforce non-negative and bounded values.</span>
+<span class="ex-hl-r" style="cursor:default;pointer-events:none;">ValidationUtil.getFrom(int) (though not shown) is strongly implied by naming 
+and usage to enforce non-negative and bounded values.</span>
 
 <span class="ex-hl-r" style="cursor:default;pointer-events:none;">Confidence: 92. Therefore, the vulnerability is a false positive 
 because both limit and from are validated before reaching the Range constructor.</span>
 
 Therefore: FALSE POSITIVE.</div>
+
       </div>
 
       <div class="ex-panel">
